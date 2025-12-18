@@ -1,0 +1,57 @@
+-- 1. ตั้งค่าการรองรับภาษาไทย
+SET NAMES utf8mb4;
+
+-- =============================================
+-- ส่วนที่ 1: ตารางสมาชิก (Users)
+-- =============================================
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    role VARCHAR(20) DEFAULT 'user' COMMENT 'admin หรือ user',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- เพิ่ม Admin (ตามที่คุณต้องการ)
+INSERT INTO users (username, password, email, role) 
+VALUES ('ไข่หวาน', '1234', '67319010044@swdtcmail.com', 'admin');
+INSERT INTO users (username, password, email, role) 
+VALUES ('กิ๊ฟซ่าาา', '1234', '67319010053@swdtcmail.com', 'admin');
+
+-- =============================================
+-- ส่วนที่ 2: ตารางสินค้า (Products)
+-- =============================================
+DROP TABLE IF EXISTS products;
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    image VARCHAR(255) NOT NULL,
+    stock INT DEFAULT 100,
+    category VARCHAR(100) DEFAULT 'general',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- เพิ่มสินค้าเริ่มต้น 3 ชิ้น
+INSERT INTO products (name, price, image, stock, category) VALUES 
+('กลิ่นฟรุตตี้', 299, 'รูปสินค้า/1.jpg', 99, 'general'),
+('กลิ่นซากุระ', 299, 'รูปสินค้า/2.jpg', 99, 'general'),
+('กลิ่นกาแฟ', 289, 'รูปสินค้า/3.jpg', 99, 'general');
+
+
+-- =============================================
+-- ส่วนที่ 3: ตารางคำสั่งซื้อ (Orders)
+-- =============================================
+DROP TABLE IF EXISTS orders;
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_name VARCHAR(100) NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL,
+    order_details TEXT NOT NULL COMMENT 'เก็บข้อมูลสินค้าเป็น JSON',
+    status VARCHAR(50) DEFAULT 'pending' COMMENT 'pending, paid, shipped',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE orders ADD COLUMN address TEXT AFTER customer_name;
